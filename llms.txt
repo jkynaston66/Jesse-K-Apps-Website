@@ -8,7 +8,7 @@ Product facts reviewed December 4, 2026. Public product pages are the source of 
 
 - [Jesse K Mileage](https://jessekapps.com/products/jesse-k-mileage/): Free automatic mileage tracker for iPhone, iOS 17 or later. Optional automatic and manual tracking, Business/Personal/Volunteer classification, PDF and CSV mileage reports. Android is coming soon.
 - [Mileage App Store listing](https://apps.apple.com/us/app/jesse-k-mileage/id6804891329): Official iPhone download.
-- [Jesse K Books](https://jessekapps.com/products/jesse-k-books/): Small-business accounting and bookkeeping for income, expenses, invoices, receipts, customers, payroll workflows and financial reports. Normal accounting records are primarily local. Windows is approved; this site's release information marks Microsoft Store publication pending. Other platforms are coming soon.
+- [Jesse K Books](https://jessekapps.com/products/jesse-k-books/): Small-business accounting and bookkeeping for income, expenses, invoices, receipts, customers, payroll workflows and financial reports. Normal accounting records are primarily local. Windows has an official free Microsoft Store listing. Other platforms are coming soon.
 - [Books downloads](https://jessekapps.com/products/jesse-k-books/downloads/): Current release information and official store link.
 - [JK Connect](https://jessekapps.com/products/jk-connect/): Real estate CRM in development. Coming soon; not publicly available.
 - [JK Mailer](https://jessekapps.com/products/jk-mailer/): Browser-based email newsletter software for loan officers and real estate agents. Newsletter Studio with an AI builder, templates, HTML upload, campaigns, scheduled sends, and open/click/unsubscribe analytics. Google, Microsoft or email sign-in. Nothing to install. Free: 500 emails per month, basic AI and a small sponsor footer. Pro: USD $5 per month for 1,500 emails, full AI, automatic birthday campaign and no sponsor footer. Extra emails: USD $1 per 1,000 from prepaid credits.
@@ -23,3 +23,10 @@ Product facts reviewed December 4, 2026. Public product pages are the source of 
 - [Terms](https://jessekapps.com/terms/)
 
 Mileage and accounting products support recordkeeping; they do not provide professional advice or guarantee tax eligibility. Email open/click activity may include privacy-tool or automated-scanner activity.
+
+## Walkthroughs and comparisons
+
+- [Books getting started](https://jessekapps.com/products/jesse-k-books/getting-started/): Windows account setup, transactions, receipts, reports and a backup, with authentic store screenshots.
+- [Books vs Wave](https://jessekapps.com/products/jesse-k-books/compare-wave/): Vendor-authored comparison of free desktop and cloud bookkeeping, based on official provider information reviewed December 4, 2026.
+- [Mailer first newsletter](https://jessekapps.com/products/jk-mailer/getting-started/): Sender setup, contacts, Newsletter Studio, a sample issue, recipient review, scheduling and results.
+- [Mailer vs Mailchimp](https://jessekapps.com/products/jk-mailer/compare-mailchimp/): Vendor-authored comparison of free monthly allowances, AI help, HTML designs and the $5 Mailer Pro option, reviewed December 4, 2026.

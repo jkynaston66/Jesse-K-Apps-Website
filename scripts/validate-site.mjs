@@ -12,6 +12,10 @@ const seoPages = new Map([
   ["products/jesse-k-books/index.html", "https://jessekapps.com/products/jesse-k-books/"],
   ["products/jk-connect/index.html", "https://jessekapps.com/products/jk-connect/"],
   ["products/jk-mailer/index.html", "https://jessekapps.com/products/jk-mailer/"],
+  ["products/jesse-k-books/getting-started/index.html", "https://jessekapps.com/products/jesse-k-books/getting-started/"],
+  ["products/jesse-k-books/compare-wave/index.html", "https://jessekapps.com/products/jesse-k-books/compare-wave/"],
+  ["products/jk-mailer/getting-started/index.html", "https://jessekapps.com/products/jk-mailer/getting-started/"],
+  ["products/jk-mailer/compare-mailchimp/index.html", "https://jessekapps.com/products/jk-mailer/compare-mailchimp/"],
   ["solutions/realtors/index.html", "https://jessekapps.com/solutions/realtors/"],
   ["solutions/loan-officers/index.html", "https://jessekapps.com/solutions/loan-officers/"],
   ["solutions/small-business/index.html", "https://jessekapps.com/solutions/small-business/"],
@@ -74,10 +78,18 @@ for (const file of await walk(root)) {
   }
 
   for (const match of html.matchAll(/\s(?:href|src)="([^"]+)"/g)) {
+    if (match[1].startsWith("#") && !ids.includes(match[1].slice(1))) failures.push(`${relative}: missing anchor ${match[1]}`);
     const target = localTarget(match[1]);
     if (!target) continue;
     internalReferenceCount += 1;
-    try { await stat(target); }
+    try {
+      await stat(target);
+      if (match[1].includes("#") && target.endsWith(".html")) {
+        const anchor = match[1].split("#")[1];
+        const linkedHtml = await readFile(target, "utf8");
+        if (anchor && !linkedHtml.includes(`id="${anchor}"`)) failures.push(`${relative}: missing linked anchor ${match[1]}`);
+      }
+    }
     catch { failures.push(`${relative}: missing local target ${match[1]}`); }
   }
 }
