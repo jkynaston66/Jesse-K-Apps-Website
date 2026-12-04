@@ -31,7 +31,7 @@ Then open `http://localhost:8000/`. No installation is required. A different ava
 
 ## Production hosting
 
-The existing production service is the asset-only Cloudflare Worker `jesse-k-apps-website`, in account `95a13dd84cb2724e04f5d16de22f48ef`, serving `https://jessekapps.com`. Preserve this service and its custom domains. There is no framework build step. `.assetsignore` excludes repository metadata, local state, development scripts, documentation, and duplicate `index 2.html` backup copies from uploads.
+The existing production service is the asset-only Cloudflare Worker `jesse-k-apps-website`, in account `e7931d5fa20e92313f776cf1756fa66e`, serving `https://jessekapps.com`. Explicitly select this account and authenticate with an identity that can publish `jesse-k-apps-website`. The existing `jk-mailer-llc` profile is scoped to Mailer and currently returns "No access" for the website; do not assume it can deploy this service. The old personal account also contains a service with the same name, but its domain zone is marked moved and it does not serve the live domain. Preserve the active service and its custom domains. There is no framework build step. `.assetsignore` excludes repository metadata, local state, development scripts, documentation, and duplicate `index 2.html` backup copies from uploads.
 
 Before publication, run `node scripts/validate-site.mjs` and `git diff --check`. Inspect the current deployment with Wrangler. Upload a version with the repository root as its assets directory, retaining the existing compatibility date and settings; verify the preview before deploying that exact version. Do not assume a Git push alone has published the latest source: the live service has previously lagged behind the repository.
 
