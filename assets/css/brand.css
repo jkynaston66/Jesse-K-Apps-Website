@@ -60,3 +60,7 @@
   .product-card .product-icon{width:64px;height:64px}
   .approved-footer-logo{width:122px;height:122px}
 }
+
+.product-art .mailer-wordmark,.showcase-logo .mailer-wordmark{display:block;width:min(100%,420px);height:auto;max-height:none;filter:none}.product-card .mailer-brand-title{max-width:100%;margin-top:2rem}.mailer-brand-title img{display:block;width:min(100%,270px);height:auto}
+
+.product-art.mailer-art,.showcase-logo.mailer-art{min-height:160px}
