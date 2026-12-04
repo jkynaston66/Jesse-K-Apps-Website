@@ -1,22 +1,29 @@
 import { readdir, readFile, stat } from "node:fs/promises";
 import path from "node:path";
 
-const root = process.cwd();
+const root = path.resolve(process.argv[2] ?? process.cwd());
 const failures = [];
 let htmlCount = 0;
 let internalReferenceCount = 0;
 const seoPages = new Map([
+  ["index.html", "https://jessekapps.com/"],
   ["products/index.html", "https://jessekapps.com/products/"],
   ["products/jesse-k-mileage/index.html", "https://jessekapps.com/products/jesse-k-mileage/"],
   ["products/jesse-k-books/index.html", "https://jessekapps.com/products/jesse-k-books/"],
   ["products/jk-connect/index.html", "https://jessekapps.com/products/jk-connect/"],
+  ["products/jk-mailer/index.html", "https://jessekapps.com/products/jk-mailer/"],
+  ["solutions/realtors/index.html", "https://jessekapps.com/solutions/realtors/"],
+  ["solutions/loan-officers/index.html", "https://jessekapps.com/solutions/loan-officers/"],
+  ["solutions/small-business/index.html", "https://jessekapps.com/solutions/small-business/"],
 ]);
 
 async function walk(directory) {
   const entries = await readdir(directory, { withFileTypes: true });
   const files = [];
   for (const entry of entries) {
-    if (entry.name === ".git") continue;
+    if (entry.name.startsWith(".")) continue;
+    // These existing backup copies are excluded from deployment by .assetsignore.
+    if (entry.name.endsWith(" 2.html")) continue;
     const absolute = path.join(directory, entry.name);
     if (entry.isDirectory()) files.push(...await walk(absolute));
     else files.push(absolute);
@@ -44,8 +51,9 @@ for (const file of await walk(root)) {
   if (!/<main[^>]+id="main"/i.test(html)) failures.push(`${relative}: missing #main landmark`);
 
   if (seoPages.has(relative)) {
-    const title = html.match(/<title>([^<]+)<\/title>/i)?.[1] ?? "";
-    const description = html.match(/<meta name="description" content="([^"]+)">/i)?.[1] ?? "";
+    const decode = (value) => value.replaceAll("&amp;", "&").replaceAll("&#x27;", "'").replaceAll("&quot;", '"');
+    const title = decode(html.match(/<title>([^<]+)<\/title>/i)?.[1] ?? "");
+    const description = decode(html.match(/<meta name="description" content="([^"]+)">/i)?.[1] ?? "");
     const canonical = html.match(/<link rel="canonical" href="([^"]+)">/i)?.[1] ?? "";
     const h1Count = [...html.matchAll(/<h1(?:\s[^>]*)?>/gi)].length;
 
@@ -73,6 +81,33 @@ for (const file of await walk(root)) {
     catch { failures.push(`${relative}: missing local target ${match[1]}`); }
   }
 }
+
+const sitemap = await readFile(path.join(root, "sitemap.xml"), "utf8");
+const sitemapUrls = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => match[1]);
+if (new Set(sitemapUrls).size !== sitemapUrls.length) failures.push("sitemap.xml: duplicate URLs");
+for (const url of sitemapUrls) {
+  if (!url.startsWith("https://jessekapps.com/")) {
+    failures.push(`sitemap.xml: unexpected host ${url}`);
+    continue;
+  }
+  const target = localTarget(new URL(url).pathname);
+  try {
+    const html = await readFile(target, "utf8");
+    if (!html.includes(`rel="canonical" href="${url}"`)) failures.push(`sitemap.xml: canonical mismatch for ${url}`);
+    if (/name="robots" content="[^"]*noindex/i.test(html)) failures.push(`sitemap.xml: noindex page ${url}`);
+  } catch { failures.push(`sitemap.xml: missing page ${url}`); }
+}
+for (const url of seoPages.values()) {
+  if (!sitemapUrls.includes(url)) failures.push(`sitemap.xml: missing SEO page ${url}`);
+}
+
+const mailerHtml = await readFile(path.join(root, "products/jk-mailer/index.html"), "utf8");
+for (const label of ["Start free", "Go Pro"]) {
+  if (!new RegExp(`href="https://studio\\.jessekapps\\.com">${label}</a>`).test(mailerHtml)) failures.push(`JK Mailer: missing ${label} studio link`);
+}
+const robots = await readFile(path.join(root, "robots.txt"), "utf8");
+if (!robots.includes("Sitemap: https://jessekapps.com/sitemap.xml")) failures.push("robots.txt: missing sitemap");
+if (/^Disallow:\s*\/\s*$/m.test(robots)) failures.push("robots.txt: site is blocked");
 
 if (failures.length) {
   console.error(`Validation failed with ${failures.length} issue(s):`);

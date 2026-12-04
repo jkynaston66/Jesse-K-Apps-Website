@@ -1,0 +1,11 @@
+# Publish website files only. Keep repository, local state and backup copies private.
+.git/
+.wrangler/
+.DS_Store
+**/.DS_Store
+.gitignore
+.assetsignore
+README.md
+scripts/
+docs/
+**/* 2.html

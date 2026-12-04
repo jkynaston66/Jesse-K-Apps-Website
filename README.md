@@ -6,6 +6,7 @@ The official static website for Jesse K Apps, LLC. It uses semantic HTML, shared
 
 - `index.html` — home page
 - `products/` — overview and general/business product pages
+- `products/jk-mailer/` — browser newsletter product, Free/Pro plans, and studio links
 - `sports/` — Jesse K Sports and the canonical LiveEdge product page
 - `solutions/` — audience-focused Jesse K Books landing pages
 - `products/jesse-k-books/` — product, downloads, Privacy Policy, and User Agreement
@@ -28,9 +29,17 @@ python3 -m http.server 8000
 
 Then open `http://localhost:8000/`. No installation is required. A different available local port may also be used.
 
-## Cloudflare Pages deployment plan
+## Production hosting
 
-Connect this repository to Cloudflare Pages. Use the repository root as the output directory and leave the build command empty. The site consists entirely of deployable static files.
+The existing production service is the asset-only Cloudflare Worker `jesse-k-apps-website`, in account `95a13dd84cb2724e04f5d16de22f48ef`, serving `https://jessekapps.com`. Preserve this service and its custom domains. There is no framework build step. `.assetsignore` excludes repository metadata, local state, development scripts, documentation, and duplicate `index 2.html` backup copies from uploads.
+
+Before publication, run `node scripts/validate-site.mjs` and `git diff --check`. Inspect the current deployment with Wrangler. Upload a version with the repository root as its assets directory, retaining the existing compatibility date and settings; verify the preview before deploying that exact version. Do not assume a Git push alone has published the latest source: the live service has previously lagged behind the repository.
+
+## Search and AI discovery
+
+The homepage, product directory, and product pages carry canonical URLs, descriptive titles and descriptions, and JSON-LD. Public product details and FAQs remain readable without JavaScript. Keep `sitemap.xml` and the optional `llms.txt` product index consistent with visible release status and pricing. `llms.txt` is a convenience for tools that use it, not a Google ranking mechanism. The wildcard allow rule in `robots.txt` already allows search crawlers, including OAI-SearchBot.
+
+After publication, submit `https://jessekapps.com/sitemap.xml` in Google Search Console and inspect/request indexing for changed product pages. Use actual Search Console clicks, impressions, queries and indexing status to assess results; structured data and crawl permissions do not guarantee rankings or AI recommendations.
 
 ## Updating content
 
